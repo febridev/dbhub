@@ -1,5 +1,5 @@
 // Propagates package.json's version into the files that can't be stamped at
-// build/install time: the Claude Code / Codex plugin (source-distributed —
+// build/install time: the Claude Code / Codex / OpenCode plugin (source-distributed —
 // read straight from git, no build step) and server.json (its own version field
 // is what triggers the MCP Registry publish workflow on push).
 //
@@ -32,10 +32,14 @@ function writeJsonIfChanged(relPath, mutate) {
   }
 }
 
-// plugin/ is one directory serving two hosts: Claude Code reads
+// plugin/ is one directory serving three hosts: Claude Code reads
 // .claude-plugin/plugin.json + .mcp.json, Codex reads .codex-plugin/plugin.json
-// + mcp.codex.json.
-for (const manifestPath of ["plugin/.claude-plugin/plugin.json", "plugin/.codex-plugin/plugin.json"]) {
+// + mcp.codex.json, OpenCode loads package.json + opencode.ts.
+for (const manifestPath of [
+  "plugin/.claude-plugin/plugin.json",
+  "plugin/.codex-plugin/plugin.json",
+  "plugin/package.json",
+]) {
   writeJsonIfChanged(manifestPath, (manifest) => {
     manifest.version = version;
   });
