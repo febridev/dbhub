@@ -18,7 +18,7 @@
         "group": "Installation",
         "root": "installation",
         "expanded": true,
-        "pages": ["mcpb", "claude-code-plugin", "codex-plugin"]
+        "pages": ["mcpb", "claude-code-plugin", "codex-plugin", "opencode-plugin"]
       },
       "quickstart",
       {
